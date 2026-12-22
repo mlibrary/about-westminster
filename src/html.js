@@ -12,7 +12,6 @@ export default function HTML(props) {
           name="viewport"
           content="width=device-width, initial-scale=1, shrink-to-fit=no"
         />
-        <script async src={withPrefix('jquery-3.4.1.min.js')} type="text/javascript" />        
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -20,7 +19,6 @@ export default function HTML(props) {
               `,
           }}
         />
-        <script id="signupScript" src="//static.ctctcdn.com/js/signup-form-widget/current/signup-form-widget.min.js" async defer type="text/javascript"></script>
         {props.headComponents}
       </head>
       <body {...props.bodyAttributes}>
