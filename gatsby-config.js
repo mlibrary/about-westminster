@@ -15,12 +15,21 @@ const bundleCmsDependencies = config => {
   )
 }
 
+const createNetlifyAdapter = require(`gatsby-adapter-netlify`).default
+
+// Skip the adapter's cache save/restore, which fails with EISDIR on Netlify.
+const netlifyAdapterWithoutCache = options => {
+  const { cache, ...adapter } = createNetlifyAdapter(options)
+  return adapter
+}
+
 module.exports = {
   siteMetadata: {
     title: `University of Westminster Press`,
     description: `University of Westminster Press (UWP) is a digital-first open access publisher of peer reviewed academic books, policy briefs and journals. UWP exists to provide global public access to academic work in multiple formats.`,
     author: `University of Westminster Press`,    
   },
+  adapter: netlifyAdapterWithoutCache(),
   plugins: [
     {
       resolve: `gatsby-source-filesystem`,

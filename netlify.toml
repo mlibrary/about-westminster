@@ -1004,9 +1004,6 @@
 	from = "/site/books/filter/*"
 	to = "https://www.fulcrum.org/westminster"
 
-[build.environment]
-  NETLIFY_CACHE_UTILS_DISABLE = "true"
-
   ## Uncomment to use this redirect for Single Page Applications like create-react-app.
   ## Not needed for static site generators.
   #[[redirects]]
